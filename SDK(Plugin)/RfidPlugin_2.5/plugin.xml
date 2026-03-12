@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<plugin id="cordova-plugin-rfid" version="1.0.0" xmlns="http://apache.org/cordova/ns/plugins/1.0" xmlns:android="http://schemas.android.com/apk/res/android">
+<name>RfidPlugin</name>
+<js-module name="RfidPlugin" src="www/RfidPlugin.js">
+	<clobbers target="RfidPlugin" />
+</js-module>
+<platform name="android">
+	<config-file parent="/*" target="res/xml/config.xml">
+	 <!-- JS调用时的名字 -->
+	<feature name="RfidPlugin">
+		<param name="android-package" value="com.urovo.plugin.rfid.RfidPlugin" />
+	</feature>
+	</config-file>
+	<config-file parent="/*" target="AndroidManifest.xml"></config-file>
+	<!-- == java代码文件 start ==-->
+        <!-- src:是插件里存放对应.java的路径， target-dir:安装插件时把.java文件存放的位置，要和上面的value路径对应 -->
+	<source-file src="src/android/RfidPlugin.java" target-dir="src/com/urovo/plugin/rfid" />
+	<!-- == aar包引用 start ==-->
+	<source-file src="src/android/libs/URFIDLibrary-v2.5.0218.aar" target-dir="libs" />
+	<framework src="src/android/libs/RFID-release.gradle" custom="true" type="gradleReference" /> 
+	<!-- == aar包引用 end ==-->
+	
+	<!-- == jar包引用 start ==-->
+	<source-file src="src/android/libs/gson-2.8.5.jar" target-dir="libs" />
+	<!-- == jar包引用 end ==-->
+</platform>
+</plugin>
